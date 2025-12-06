@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Eyewear | Vision Refined</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #f9f9f9;
+            color: #1a1a1a;
+        }
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .btn-primary {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 0.75rem 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #333;
+            transform: translateY(-2px);
+        }
+        .page-section {
+            display: none;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1a1a1a;
+        }
+        .video-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: 0;
+            transform: translateX(-50%) translateY(-50%);
+            object-fit: cover;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <nav class="bg-white sticky top-0 z-50 border-b border-gray-200">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <span class="text-3xl serif font-bold tracking-widest text-black">LUMINA</span>
+            </div>
+            
+            <div class="hidden md:flex gap-8 text-gray-600 uppercase text-sm tracking-widest">
+                <button onclick="showPage('home')" class="nav-link hover:text-black transition font-bold">Home</button>
+                <button onclick="showPage('shop')" class="nav-link hover:text-black transition">Collections</button>
+                <button onclick="showPage('story')" class="nav-link hover:text-black transition">Our Story</button>
+                <button onclick="showPage('contact')" class="nav-link hover:text-black transition">Contact</button>
+            </div>
+
+            <button class="md:hidden text-black" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t p-4">
+            <button onclick="showPage('home'); toggleMobileMenu()" class="block w-full text-left py-2">Home</button>
+            <button onclick="showPage('shop'); toggleMobileMenu()" class="block w-full text-left py-2">Collections</button>
+            <button onclick="showPage('story'); toggleMobileMenu()" class="block w-full text-left py-2">Our Story</button>
+            <button onclick="showPage('contact'); toggleMobileMenu()" class="block w-full text-left py-2">Contact</button>
+        </div>
+    </nav>
+
+    <main class="flex-grow">
+
+        <section id="home" class="page-section active">
+            <div class="relative h-[80vh] w-full overflow-hidden flex items-center justify-center">
+                <video autoplay muted loop playsinline class="video-bg">
+                    <source src="media/hero.mp4" type="video/mp4">
+                    <img src="media/hero.jpg" alt="Hero Background" class="absolute inset-0 w-full h-full object-cover">
+                </video>
+                
+                <div class="hero-overlay"></div>
+
+                <div class="hero-content text-center text-white p-6">
+                    <h1 class="text-5xl md:text-7xl mb-4 font-bold tracking-tight">See the Extraordinary</h1>
+                    <p class="text-xl md:text-2xl mb-8 font-light tracking-wide max-w-2xl mx-auto">Handcrafted acetate frames designed for the modern visionary.</p>
+                    <button onclick="showPage('shop')" class="bg-white text-black px-8 py-3 uppercase tracking-widest hover:bg-gray-200 transition">Shop Now</button>
+                </div>
+            </div>
+
+            <div class="container mx-auto px-6 py-20">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-4xl mb-6 serif">The 2025 Collection</h2>
+                        <p class="text-gray-600 leading-relaxed mb-6">
+                            Our latest drop features sustainable materials and precision engineering. 
+                            From the boardroom to the boardwalk, Lumina ensures impeccable style and clarity.
+                        </p>
+                        <div class="flex gap-4">
+                            <img src="media/feat-1.jpg" onerror="this.src='https://placehold.co/300x200/eee/333?text=feat-1.jpg'" class="w-1/2 h-40 object-cover rounded shadow-md">
+                            <img src="media/feat-2.jpg" onerror="this.src='https://placehold.co/300x200/eee/333?text=feat-2.jpg'" class="w-1/2 h-40 object-cover rounded shadow-md">
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 shadow-xl rounded-lg border border-gray-100">
+                        <h3 class="text-2xl mb-4 serif">Virtual Try-On</h3>
+                        <p class="text-sm text-gray-500 mb-6">Experience our frames before you buy. Use your camera to see how they fit.</p>
+                        <div class="aspect-video bg-gray-100 rounded flex items-center justify-center mb-6">
+                            <span class="text-gray-400">Camera Feed Placeholder</span>
+                        </div>
+                        <button class="btn-primary w-full">Launch Mirror</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="shop" class="page-section">
+            <div class="bg-black text-white py-16 mb-12">
+                <div class="container mx-auto px-6 text-center">
+                    <h2 class="text-4xl serif mb-2">Shop Collections</h2>
+                    <p class="text-gray-400">Optical . Sun . Blue Light</p>
+                </div>
+            </div>
+
+            <div class="container mx-auto px-6 pb-20">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="group cursor-pointer product-card">
+                        <div class="overflow-hidden rounded-lg mb-4 bg-gray-100 h-80">
+                            <img src="media/prod-1.jpg" onerror="this.src='https://placehold.co/400x500/eee/333?text=prod-1.jpg'" class="w-full h-full object-cover product-img transition duration-500">
+                        </div>
+                        <h3 class="text-xl serif">The Architect</h3>
+                        <p class="text-gray-500 mb-2">Matte Black / Optical</p>
+                        <p class="font-bold">545 SAR</p>
+                        <button onclick="addToCart()" class="mt-4 w-full border border-black py-2 hover:bg-black hover:text-white transition uppercase text-sm">Add to Cart</button>
+                    </div>
+
+                    <div class="group cursor-pointer product-card">
+                        <div class="overflow-hidden rounded-lg mb-4 bg-gray-100 h-80">
+                            <img src="media/prod-2.jpg" onerror="this.src='https://placehold.co/400x500/eee/333?text=prod-2.jpg'" class="w-full h-full object-cover product-img transition duration-500">
+                        </div>
+                        <h3 class="text-xl serif">The Aviator</h3>
+                        <p class="text-gray-500 mb-2">Gold / Polarized</p>
+                        <p class="font-bold">710 SAR</p>
+                        <button onclick="addToCart()" class="mt-4 w-full border border-black py-2 hover:bg-black hover:text-white transition uppercase text-sm">Add to Cart</button>
+                    </div>
+
+                    <div class="group cursor-pointer product-card">
+                        <div class="overflow-hidden rounded-lg mb-4 bg-gray-100 h-80">
+                            <img src="media/prod-3.jpg" onerror="this.src='https://placehold.co/400x500/eee/333?text=prod-3.jpg'" class="w-full h-full object-cover product-img transition duration-500">
+                        </div>
+                        <h3 class="text-xl serif">The Scholar</h3>
+                        <p class="text-gray-500 mb-2">Tortoise / Blue Light</p>
+                        <p class="font-bold">505 SAR</p>
+                        <button onclick="addToCart()" class="mt-4 w-full border border-black py-2 hover:bg-black hover:text-white transition uppercase text-sm">Add to Cart</button>
+                    </div>
+
+                    <div class="group cursor-pointer product-card">
+                        <div class="overflow-hidden rounded-lg mb-4 bg-gray-100 h-80">
+                            <img src="media/prod-4.jpg" onerror="this.src='https://placehold.co/400x500/eee/333?text=prod-4.jpg'" class="w-full h-full object-cover product-img transition duration-500">
+                        </div>
+                        <h3 class="text-xl serif">The Minimalist</h3>
+                        <p class="text-gray-500 mb-2">Crystal Clear / Optical</p>
+                        <p class="font-bold">470 SAR</p>
+                        <button onclick="addToCart()" class="mt-4 w-full border border-black py-2 hover:bg-black hover:text-white transition uppercase text-sm">Add to Cart</button>
+                    </div>
+
+                    <div class="group cursor-pointer product-card">
+                        <div class="overflow-hidden rounded-lg mb-4 bg-gray-100 h-80">
+                            <img src="media/prod-5.jpg" onerror="this.src='https://placehold.co/400x500/eee/333?text=prod-5.jpg'" class="w-full h-full object-cover product-img transition duration-500">
+                        </div>
+                        <h3 class="text-xl serif">The Wanderer</h3>
+                        <p class="text-gray-500 mb-2">Amber / Sun</p>
+                        <p class="font-bold">600 SAR</p>
+                        <button onclick="addToCart()" class="mt-4 w-full border border-black py-2 hover:bg-black hover:text-white transition uppercase text-sm">Add to Cart</button>
+                    </div>
+
+                    <div class="group cursor-pointer product-card">
+                        <div class="overflow-hidden rounded-lg mb-4 bg-gray-100 h-80">
+                            <img src="media/prod-6.jpg" onerror="this.src='https://placehold.co/400x500/eee/333?text=prod-6.jpg'" class="w-full h-full object-cover product-img transition duration-500">
+                        </div>
+                        <h3 class="text-xl serif">The Executive</h3>
+                        <p class="text-gray-500 mb-2">Titanium / Optical</p>
+                        <p class="font-bold">790 SAR</p>
+                        <button onclick="addToCart()" class="mt-4 w-full border border-black py-2 hover:bg-black hover:text-white transition uppercase text-sm">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="story" class="page-section">
+            <div class="container mx-auto px-6 py-12">
+                <h2 class="text-4xl serif text-center mb-12">Crafting Vision</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-12">
+                    <img src="media/story-1.jpg" onerror="this.src='https://placehold.co/800x600/eee/333?text=story-1.jpg'" class="w-full h-[500px] object-cover rounded-lg shadow-xl hover:scale-[1.02] transition-transform duration-500">
+                    <img src="media/story-2.jpg" onerror="this.src='https://placehold.co/800x600/eee/333?text=story-2.jpg'" class="w-full h-[500px] object-cover rounded-lg shadow-xl hover:scale-[1.02] transition-transform duration-500">
+                </div>
+
+                <div class="max-w-4xl mx-auto text-center">
+                    <h3 class="text-3xl serif mb-6">Sustainable Innovation</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed text-lg">
+                        Lumina was born in Riyadh with a simple mission: to combine Italian acetate craftsmanship with Saudi design sensibilities. 
+                        We believe that eyewear is not just a medical necessity, but the ultimate accessory.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed text-lg">
+                        Every pair is hand-polished for 72 hours and fitted with premium lenses that protect and enhance your vision.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="page-section">
+            <div class="bg-gray-100 py-20">
+                <div class="container mx-auto px-6">
+                    <h2 class="text-4xl serif text-center mb-12">Visit Our Boutique</h2>
+                    <div class="grid md:grid-cols-2 gap-12 bg-white p-8 rounded-xl shadow-lg">
+                        
+                        <div class="h-96 bg-gray-200 rounded-lg overflow-hidden relative">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3624.690563630252!2d46.67529531500045!3d24.71355198412361!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f03890d489399%3A0xba974d1c98e79fd5!2sRiyadh%20Park!5e0!3m2!1sen!2ssa!4v1631234567890!5m2!1sen!2ssa" 
+                                    class="absolute inset-0 w-full h-full border-0" 
+                                    allowfullscreen="" 
+                                    loading="lazy">
+                            </iframe>
+                        </div>
+
+                        <div>
+                            <form onsubmit="handleFormSubmit(event)" class="space-y-6">
+                                <div>
+                                    <label class="block text-sm font-bold mb-2">Name</label>
+                                    <input type="text" required class="w-full p-3 border border-gray-300 rounded focus:border-black focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold mb-2">Email</label>
+                                    <input type="email" required class="w-full p-3 border border-gray-300 rounded focus:border-black focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold mb-2">Inquiry Type</label>
+                                    <select class="w-full p-3 border border-gray-300 rounded focus:border-black focus:outline-none">
+                                        <option>Order Status</option>
+                                        <option>Prescription Help</option>
+                                        <option>Returns</option>
+                                        <option>Wholesale</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold mb-2">Message</label>
+                                    <textarea rows="4" required class="w-full p-3 border border-gray-300 rounded focus:border-black focus:outline-none"></textarea>
+                                </div>
+                                <button type="submit" class="btn-primary w-full">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-black text-white py-12">
+        <div class="container mx-auto px-6 grid md:grid-cols-4 gap-8">
+            <div>
+                <h4 class="text-xl serif mb-4">LUMINA</h4>
+                <p class="text-gray-400 text-sm">Visionary eyewear for the modern world. Designed in Riyadh.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Shop</h4>
+                <ul class="text-gray-400 text-sm space-y-2">
+                    <li><a href="#" onclick="showPage('shop')" class="hover:text-white">New Arrivals</a></li>
+                    <li><a href="#" onclick="showPage('shop')" class="hover:text-white">Best Sellers</a></li>
+                    <li><a href="#" onclick="showPage('shop')" class="hover:text-white">Accessories</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Help</h4>
+                <ul class="text-gray-400 text-sm space-y-2">
+                    <li><a href="#" class="hover:text-white">Shipping & Returns</a></li>
+                    <li><a href="#" class="hover:text-white">Warranty</a></li>
+                    <li><a href="#" class="hover:text-white">FAQ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Follow Us</h4>
+                <div class="flex gap-4">
+                    <a href="#" class="text-gray-400 hover:text-white">Instagram</a>
+                    <a href="#" class="text-gray-400 hover:text-white">Twitter</a>
+                    <a href="#" class="text-gray-400 hover:text-white">TikTok</a>
+                </div>
+            </div>
+        </div>
+        <div class="container mx-auto px-6 mt-12 pt-8 border-t border-gray-800 text-center text-gray-500 text-sm">
+            &copy; 2025 Lumina Eyewear. All Rights Reserved.
+        </div>
+    </footer>
+
+    <div id="cartModal" class="fixed inset-0 bg-black/50 hidden flex items-center justify-center z-50">
+        <div class="bg-white p-8 rounded shadow-2xl max-w-sm text-center">
+            <div class="text-green-500 text-5xl mb-4">✓</div>
+            <h3 class="text-xl font-bold mb-2">Added to Cart</h3>
+            <p class="text-gray-600 mb-6">Excellent choice. Your vision thanks you.</p>
+            <button onclick="document.getElementById('cartModal').classList.add('hidden')" class="btn-primary w-full">Continue Shopping</button>
+        </div>
+    </div>
+
+    <div id="thankYouModal" class="fixed inset-0 bg-black/50 hidden flex items-center justify-center z-50">
+        <div class="bg-white p-8 rounded shadow-2xl max-w-sm text-center">
+            <div class="text-black text-5xl mb-4">✉</div>
+            <h3 class="text-xl font-bold mb-2">Message Sent</h3>
+            <p class="text-gray-600 mb-6">We will get back to you within 24 hours.</p>
+            <button onclick="document.getElementById('thankYouModal').classList.add('hidden')" class="btn-primary w-full">Close</button>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => section.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function addToCart() {
+            document.getElementById('cartModal').classList.remove('hidden');
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            e.target.reset();
+            document.getElementById('thankYouModal').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
